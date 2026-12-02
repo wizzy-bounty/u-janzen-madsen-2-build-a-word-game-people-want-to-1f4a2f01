@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief — type the stolen vowels back</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">VT</span> VOWEL THIEF</div>
+    <div class="hud">
+      <div class="hud-cell"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+      <div class="hud-cell"><span class="hud-label">STREAK</span><span id="streak">×1</span></div>
+      <div class="hud-cell"><span class="hud-label">ROUND</span><span id="round">1 / 10</span></div>
+    </div>
+  </header>
+
+  <section class="card" id="play-card">
+    <p class="tagline">The thief stole every vowel. Type them back before time runs out!</p>
+    <div class="timer-track"><div id="timer-bar"></div></div>
+    <div id="skeleton" aria-label="word with vowels missing"></div>
+    <p id="hint" class="hint"></p>
+    <div class="answer-row">
+      <input id="answer" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" placeholder="TYPE THE FULL WORD" maxlength="24">
+      <button id="submit-btn" type="button">RETURN</button>
+    </div>
+    <p id="feedback" class="feedback"></p>
+    <div class="progress" id="progress"></div>
+  </section>
+
+  <section class="card howto" id="howto-card">
+    <h2>How to play</h2>
+    <ol>
+      <li>A word appears with <strong>every vowel stolen</strong> — only consonants remain.</li>
+      <li>Type the <strong>full word</strong> and press Enter. A hint tells you what it means.</li>
+      <li>Faster answers earn more points. Correct answers in a row raise your streak multiplier.</li>
+      <li>Ten rounds. Later words are longer and the clock is shorter. One wrong guess costs 3 seconds.</li>
+    </ol>
+    <p class="twist">The twist: you never see the vowels — your brain has to hear the word from its consonant skeleton.</p>
+    <button id="start-btn" type="button">START STEALING BACK</button>
+  </section>
+
+  <section class="card endcard hidden" id="end-card">
+    <h2 id="end-title">Case closed</h2>
+    <p id="end-line"></p>
+    <div class="end-stats">
+      <div><span class="hud-label">FINAL SCORE</span><strong id="end-score">0</strong></div>
+      <div><span class="hud-label">WORDS SAVED</span><strong id="end-saved">0 / 10</strong></div>
+      <div><span class="hud-label">BEST STREAK</span><strong id="end-streak">0</strong></div>
+    </div>
+    <button id="again-btn" type="button">PLAY AGAIN</button>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
